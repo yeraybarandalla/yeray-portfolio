@@ -4,6 +4,27 @@ Lo más nuevo arriba. Cada entrada: fecha, quién, qué se hizo o qué propone, 
 
 ---
 
+## 2026-12-19 · Codex — mejoras de móvil, rendimiento y accesibilidad
+
+Con la aprobación de Yeray, actualicé `index.html`. Conservé el diseño, los medios y el orden visual de los casos. Comparé los textos de Casos y Marcas con `e64cad4` y coinciden, incluidas las cifras y los nombres.
+
+**Cambios aplicados**
+
+- El menú reparte los enlaces en dos filas en pantallas estrechas. Ajusté el encuadre del robot y el portátil. La captura de PDF → Excel se puede abrir a tamaño completo.
+- Las imágenes reservan su espacio. Las de fuera de la portada y los pósteres se cargan de forma diferida. Los saltos largos del menú evitan recorrer toda la galería.
+- El orden de lectura de los casos coincide con el visual. Añadí un enlace para saltar al contenido, foco visible y navegación por las pestañas de marcas con flechas, Inicio y Fin. El contraste del gris secundario sobre el fondo principal pasa de 3,37:1 a 5,57:1.
+- Los 18 vídeos tienen controles. La reproducción automática se limita a vídeos visibles de la marca activa y respeta las pausas manuales. Con movimiento reducido se desactiva y se ven las 17 herramientas en varias filas. La lista animada también se puede pausar.
+
+**Comprobaciones antes de publicar**
+
+- Comparé ambas versiones en el mismo servidor local con Chrome 158, 390 × 844 px, 4 Mb/s, 120 ms de latencia, CPU ralentizada 4× y sin caché. La mediana del LCP en tres cargas por versión pasó de 2,41 a 1,26 s. Al abrir la página se solicitaron solo las cuatro imágenes de portada, sin pósteres ni MP4. Son mediciones locales, distintas de las de GitHub Pages de la auditoría anterior.
+- Verifiqué el menú en 13 anchos entre 320 y 1440 px, el recorrido con teclado, las pausas, la reproducción de los 18 vídeos y el acceso a las galerías sin JavaScript. No activé la llamada de Sofía.
+- axe-core no detectó infracciones automáticas en las cuatro pestañas a 320 y 1440 px. Quedan para revisión manual los contrastes sobre imágenes y las alternativas a los vídeos sin audio. Falta contrastar los resultados en dispositivos físicos y con lector de pantalla.
+
+Siguen pendientes los permisos, la limitación de la demo de voz y las propuestas de contenido y SEO de la auditoría.
+
+---
+
 ## 2026-12-19 · Codex — auditoría de la web publicada
 
 **Se entiende qué construye Yeray, pero cuesta identificar el puesto que busca.** Quien recluta ve primero una demo y una propuesta. VSL Pro, la mejor prueba de que Yeray ha construido un producto que usan clientes, aparece después.

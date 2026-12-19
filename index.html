@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://yeraybarandalla.github.io/yeray-portfolio/img/yeray-bn.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* VOICE: el taller de alguien que construye, callado y seguro; el mismo estudio nocturno de sus apps
@@ -18,10 +19,11 @@
    PICTURE: las capturas y fotogramas reales de lo construido, grandes, sobre piedra negra
    COLOUR and TYPE: piedra #08080A con grano, oro #D4A853 único acento, jade para lo que está en uso; Space Grotesk + Inter
    LAYOUT: portada con titular y mosaico de piezas, casos alternos, ficha técnica, contacto */
-:root{color-scheme:dark;--bg:#08080A;--panel:#0F0F13;--panel2:#15151A;--line:#1F1E26;--line2:#2A2932;--ink:#ECEAF1;--mute:#9A96A5;--dim:#66626F;--oro:#D4A853;--oroh:#8E6E33;--jade:#2DBE85;
+:root{color-scheme:dark;--bg:#08080A;--panel:#0F0F13;--panel2:#15151A;--line:#1F1E26;--line2:#2A2932;--ink:#ECEAF1;--mute:#9A96A5;--dim:#898594;--oro:#D4A853;--oroh:#8E6E33;--jade:#2DBE85;
 --grano:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
+html{scroll-padding-top:70px}
+@media(prefers-reduced-motion:no-preference){html.salto-corto{scroll-behavior:smooth}}
 body{margin:0;background:var(--grano),var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
@@ -34,7 +36,11 @@ header.nav{position:sticky;top:0;z-index:5;background:#08080Ae6;backdrop-filter:
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:0 18px;height:46px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line2);background:var(--panel2);color:var(--ink)}
 .btn.oro{background:var(--oro);border-color:var(--oro);color:#1a1405}
 .btn:hover{filter:brightness(1.08)}
-a:focus-visible,.btn:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.ampliar{cursor:zoom-in}
+.ampliar:focus-visible,.tira2 video:focus-visible{outline-offset:-4px}
+.saltar{position:fixed;top:8px;left:8px;z-index:6;transform:translateY(-150%)}
+.saltar:focus{transform:none}
 .hero{padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
 .kick{font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 14px;display:flex;align-items:center;gap:8px}
 .kick i{width:7px;height:7px;border-radius:50%;background:var(--jade);box-shadow:0 0 8px var(--jade)}
@@ -63,7 +69,7 @@ h2{font:600 clamp(26px,3.2vw,36px)/1.1 'Space Grotesk',sans-serif;letter-spacing
 .caso:first-of-type{border-top:0}
 .caso.inv .vis{order:2}
 .vis{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;overflow:hidden}
-.vis img{display:block;width:100%;border-radius:10px}
+.vis img{display:block;width:100%;height:auto;border-radius:10px}
 .tira{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .dos img{aspect-ratio:9/16;object-fit:cover}
@@ -120,8 +126,26 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
 .tira2 video,.tira2 img{display:block;height:100%;width:auto;aspect-ratio:9/16;object-fit:cover}
 .tira2 figure.w video{aspect-ratio:1680/1232}
 .tira2 figcaption{position:absolute;left:8px;bottom:8px;font:600 11px Inter,sans-serif;background:#000c;border:1px solid var(--line2);border-radius:99px;padding:3px 9px;color:#D6D3DD}
+.tira2 video+figcaption{top:8px;bottom:auto;max-width:calc(100% - 16px);pointer-events:none}
 @media(max-width:820px){.mb{grid-template-columns:1fr}}
-@media(max-width:820px){.hero,.caso,.tray,.contacto{grid-template-columns:1fr}.caso.inv .vis{order:0}.mosaico{justify-self:center;max-width:460px}.nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:6px;row-gap:2px}.nav .btn.oro{margin-left:auto}.nav nav{order:3;width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav nav a{white-space:nowrap;padding:6px 10px}html{scroll-padding-top:110px}}
+@media(max-width:820px){
+  .hero,.caso,.tray,.contacto{grid-template-columns:1fr}
+  .caso.inv .vis{order:0}
+  .mosaico{justify-self:center;max-width:460px}
+  .nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:6px;gap:2px 8px}
+  .nav .btn.oro{margin-left:auto}
+  .nav nav{order:3;width:100%;margin-left:0}
+  .nav nav a{flex:none;padding:7px 10px}
+  html{scroll-padding-top:110px}
+}
+@media(max-width:480px){
+  .nav nav{display:grid;grid-template-columns:repeat(6,1fr);row-gap:0}
+  .nav nav a{grid-column:span 2;text-align:center;padding:7px 2px;overflow-wrap:anywhere}
+  .nav nav a:nth-child(n+4){grid-column:span 3}
+  html{scroll-padding-top:144px}
+  .dato{overflow-wrap:anywhere}
+}
+@media(max-height:460px){header.nav{position:static}html{scroll-padding-top:0}}
 #casos{display:flex;flex-direction:column}
 #casos .caso{border-top:1px solid var(--line)}
 @media(max-width:520px){.ofrezco,.mini{grid-template-columns:1fr}dl.ficha{grid-template-columns:1fr;gap:2px}dl.ficha dd{margin-bottom:8px}.lead{font-size:16.5px}}
@@ -150,46 +174,62 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
 .portatil .base{height:10px;margin:0 -7%;background:linear-gradient(#2c2b33,#111);border-radius:0 0 12px 12px}
 .h-vis .chip{z-index:3;transform:translateZ(120px)}
 .h-vis .c1{left:14%;top:4%}.h-vis .c2{left:4%;top:44%}
-@media(prefers-reduced-motion:no-preference){.movil .pant{animation:flota 6s ease-in-out infinite}.portatil{animation:entra 1s .15s cubic-bezier(.2,.7,.2,1) both}.movil{animation:entra 1s .3s cubic-bezier(.2,.7,.2,1) both}.h-vis .foto{animation:entra .9s cubic-bezier(.2,.7,.2,1) both}.portatil .pant{animation:flota 7s 1s ease-in-out infinite}@keyframes flota{50%{translate:0 -10px}}@keyframes entra{from{opacity:0;translate:0 40px}}}
+@media(prefers-reduced-motion:no-preference){.movil .pant{animation:flota 5s ease-in-out}.portatil{animation:entra 1s .15s cubic-bezier(.2,.7,.2,1) both}.movil{animation:entra 1s .3s cubic-bezier(.2,.7,.2,1) both}.h-vis .foto{animation:entra .9s cubic-bezier(.2,.7,.2,1) both}.portatil .pant{animation:flota 4s 1s ease-in-out}@keyframes flota{50%{translate:0 -10px}}@keyframes entra{from{opacity:0;translate:0 40px}}}
 @media(max-width:820px){.hero2{grid-template-columns:1fr}.h-vis{justify-self:center;max-width:420px;margin-top:10px}.portatil{right:-4%}.movil{left:-2%}}
 /* marcas por pestañas */
-.marcas-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.marcas-tabs{display:none;gap:8px;flex-wrap:wrap;margin:0 0 26px}
 .mt{font:600 14px Inter,sans-serif;color:var(--mute);background:var(--panel);border:1px solid var(--line2);border-radius:99px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .mt i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--oro))}
 .mt:hover{color:var(--ink)}
 .mt.on{color:#111;background:var(--c,var(--oro));border-color:var(--c,var(--oro))}
 .mt.on i{background:#111}
-.mt:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.marcas-js .marcas-tabs{display:flex}
 .marcas-js .mb{display:none}
-.marcas-js .mb.activa{display:grid;border-top:0;padding-top:6px;animation:aparece .5s cubic-bezier(.2,.7,.2,1)}
+.marcas-js .mb.activa{display:grid;border-top:0;padding-top:6px}
+@media(prefers-reduced-motion:no-preference){.marcas-js .mb.activa{animation:aparece .5s cubic-bezier(.2,.7,.2,1)}}
 @keyframes aparece{from{opacity:0;transform:translateY(14px)}}
 .mb .mh h3{color:var(--ink)}.mb.activa .mh h3{color:var(--c,var(--ink))}
 /* herramientas en movimiento */
-.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marq .herr{flex-wrap:nowrap;width:max-content}
-@media(prefers-reduced-motion:no-preference){.marq .herr{animation:desliza 40s linear infinite}.marq:hover .herr{animation-play-state:paused}@keyframes desliza{to{transform:translateX(-50%)}}}
+.herr [aria-hidden=true]{display:none}
+.ver-herr{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .js .ver-herr{display:block;float:right;cursor:pointer;background:var(--panel);color:var(--oro);border:1px solid var(--line2);border-radius:50%;width:38px;height:38px;margin-left:12px}
+  .ver-herr::before{content:"";display:block;margin:auto;width:4px;height:12px;border-inline:3px solid}
+  .ver-herr[aria-expanded=true]::before{width:0;height:0;border:6px solid transparent;border-left:10px solid;margin-right:0}
+  .marq.en-bucle{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .en-bucle .herr{flex-wrap:nowrap;width:max-content;animation:desliza 40s linear infinite}
+  .en-bucle [aria-hidden=true]{display:block}
+  .en-bucle:hover .herr{animation-play-state:paused}
+  @keyframes desliza{to{transform:translateX(calc(-50% - 4px))}}
+}
 /* robotito */
-.robo{display:block;pointer-events:none;filter:drop-shadow(0 18px 30px #000c) drop-shadow(0 0 22px #7c4dff33)}
+.robo{display:block;height:auto;pointer-events:none;filter:drop-shadow(0 18px 30px #000c) drop-shadow(0 0 22px #7c4dff33)}
 .h-vis .robo{position:absolute;width:30%;right:-4%;top:-6%;z-index:4;transform:translateZ(140px) rotate(6deg)}
+@media(min-width:821px) and (max-width:1250px){
+  .portatil{right:-4%}
+  .h-vis .robo{right:0}
+}
+@media(max-width:520px){.h-vis .robo{right:4%}}
 .cab-robo{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .cab-robo .robo{width:clamp(110px,13vw,170px);flex:none;margin-bottom:-6px}
 .tray .robo{width:clamp(130px,15vw,190px);margin:22px 0 0}
 .contacto{position:relative;overflow:visible}
 .contacto .robo{position:absolute;width:clamp(120px,14vw,190px);right:clamp(10px,3vw,40px);top:-70px}
-@media(prefers-reduced-motion:no-preference){.robo{animation:robo 5s ease-in-out infinite}.h-vis .robo{animation:robo2 5.5s ease-in-out infinite}@keyframes robo{50%{translate:0 -9px}}@keyframes robo2{50%{translate:0 -12px;rotate:-3deg}}}
+@media(prefers-reduced-motion:no-preference){.robo{animation:robo 5s ease-in-out}.h-vis .robo{animation:robo2 5s ease-in-out}@keyframes robo{50%{translate:0 -9px}}@keyframes robo2{50%{translate:0 -12px;rotate:-3deg}}}
 @media(max-width:820px){.contacto .robo{position:static;margin:-10px 0 0}.cab-robo .robo{width:100px}}
 /* aparecer al hacer scroll */
-@media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv.rv-on{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv.rv-on{opacity:1;transform:none}.js .rv:focus-within{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
+<a class="btn oro saltar" href="#inicio">Saltar al contenido</a>
 <header class="nav"><div class="wrap">
   <a class="marca" href="#inicio">Yeray Barandalla</a>
   <nav><a href="#ofrezco">Qué hago</a><a href="#casos">Casos</a><a href="#video-ia">Marcas</a><a href="#herramientas">Herramientas</a><a href="#trayectoria">Trayectoria</a></nav>
   <a class="btn oro" href="#contacto" style="height:38px;font-size:14px">Contacto</a>
 </div></header>
 
-<main class="wrap" id="inicio">
+<main class="wrap" id="inicio" tabindex="-1">
   <div class="hero2">
     <div>
       <p class="kick"><i></i>Bilbao o remoto · Disponible para incorporarme a un equipo</p>
@@ -197,17 +237,17 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
       <p class="h-claim">Construyo herramientas con <em>IA</em> que tu equipo usa de verdad</p>
       <p class="lead">Aplicaciones internas, automatizaciones, agentes y embudos de captación. Vengo de la informática y de años tratando con clientes, así que entiendo la parte técnica y el día a día del negocio.</p>
       <div class="ctas"><a class="btn oro" href="#casos">Ver lo que he construido</a><a class="btn" href="mailto:yeraybarandalla@gmail.com">Escríbeme</a></div>
-      <div class="cifras" aria-label="Algunas cifras">
+      <div class="cifras" role="group" aria-label="Algunas cifras">
         <div><b><span data-n="6">6</span></b><span>años trabajando con clientes</span></div>
         <div><b><span data-n="2">2</span></b><span>países con clientes de VSL Pro: EE. UU. y España</span></div>
         <div><b><span data-n="8">8</span></b><span>proyectos con IA documentados aquí</span></div>
       </div>
     </div>
-    <div class="h-vis" id="escena" aria-label="Foto de Yeray y capturas de sus proyectos">
-      <figure class="foto"><img src="img/yeray-bn.jpg" alt="Yeray Barandalla, retrato en blanco y negro con jersey de cuello alto"></figure>
-      <div class="disp portatil" aria-hidden="true"><div class="pant"><img src="img/vslpro-panel.jpg" alt=""></div><div class="base"></div></div>
-      <div class="disp movil" aria-hidden="true"><div class="pant"><img src="img/reel-1.jpg" alt=""></div></div>
-      <img class="robo" src="img/robot-asistente.png" alt="" aria-hidden="true">
+    <div class="h-vis" id="escena" role="group" aria-label="Foto de Yeray y capturas de sus proyectos">
+      <figure class="foto"><img src="img/yeray-bn.jpg" width="900" height="999" alt="Yeray Barandalla, retrato en blanco y negro con jersey de cuello alto"></figure>
+      <div class="disp portatil" aria-hidden="true"><div class="pant"><img src="img/vslpro-panel.jpg" width="1200" height="519" alt=""></div><div class="base"></div></div>
+      <div class="disp movil" aria-hidden="true"><div class="pant"><img src="img/reel-1.jpg" width="540" height="960" alt=""></div></div>
+      <img class="robo" src="img/robot-asistente.png" width="420" height="320" alt="" aria-hidden="true">
       <span class="chip c1"><b>VSL Pro</b> en uso con clientes</span>
       <span class="chip c2"><b>Reels</b> editados solos</span>
     </div>
@@ -228,36 +268,15 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
     <h2>Casos reales</h2>
     <p class="sub">Todo está construido por mí: proyectos en uso, demos y propuestas para clientes. Puedo enseñarlo funcionando en una llamada o en persona.</p>
 
-    <article class="caso" style="order:6">
-      <div class="vis"><div class="dos"><img src="img/reel-1.jpg" alt="Reel editado con subtítulos y carpeta gráfica"><img src="img/reel-2.jpg" alt="Reel editado con panel de borrador generado"></div><div class="pie">Fotogramas de reels publicados, editados con el motor propio.</div></div>
-      <div>
-        <div class="tag"><i></i>Proyecto propio · en uso cada semana</div>
-        <h3>Estudio de Reels</h3>
-        <dl class="ficha">
-          <dt>Problema</dt><dd>Publicar 3 reels por semana me comía horas de cortes, subtítulos y ajustes de audio.</dd>
-          <dt>Qué construí</dt><dd>Una app de escritorio con un motor de edición propio: transcribe con Whisper, quita silencios, convierte HDR a SDR, subtitula con mi estilo y normaliza el audio con FFmpeg. También importa y clasifica los vídeos del móvil por temas y puntúa los ganchos.</dd>
-          <dt>Papel de la IA</dt><dd>Transcripción, clasificación de vídeos y evaluación de ganchos. Claude como compañero de desarrollo.</dd>
-          <dt>Resultado</dt><dd>De un vídeo en bruto sale un reel listo para revisar. En las primeras tandas clasificó y archivó 192 vídeos útiles.</dd>
-        </dl>
-      </div>
-    </article>
+    <div class="proy">
+      <div class="pc"><div class="im"><img src="img/voz-nova.jpg" width="1200" height="750" loading="lazy" alt="Landing de Nova Clinic con el asistente de voz Sofía"></div><div class="tx"><div class="tag"><i></i>Demo · ElevenLabs + HubSpot</div><h3>Recepcionista de voz con IA</h3><p>«Sofía» atiende llamadas de una clínica dental en español e inglés, recoge los datos del paciente, agenda la cita y crea el contacto y la nota en HubSpot sola. Después, una automatización en Make envía la confirmación por email y WhatsApp. En la llamada de prueba, el contacto apareció en el CRM sin tocar nada.</p><a class="btn oro" href="https://elevenlabs.io/app/talk-to?agent_id=agent_1501kmvdyv59f3r8mfzds1jj4bs8" target="_blank" rel="noopener">Hablar con Sofía ↗</a></div></div>
+      <div class="pc"><a class="im ampliar" href="img/pdf-excel.jpg" aria-label="Ampliar captura de la conversión de PDF a Excel"><img src="img/pdf-excel.jpg" width="1200" height="750" loading="lazy" alt="Demo que convierte el PDF de precios de una comercializadora en el anexo Excel"></a><div class="tx"><div class="tag"><i></i>Propuesta para una empresa de Bilbao · nov 2026</div><h3>De PDF a Excel en directo</h3><p>Para una empresa que pasaba a mano los precios de las comercializadoras: adjuntas el PDF y sale el anexo listo para revisar, con lo que ha cambiado marcado. Presentación con calculadora de ahorro incluida.</p></div></div>
+    </div>
 
-    <article class="caso inv" style="order:7">
-      <div class="vis"><div class="tira"><img src="img/carrusel-01.jpg" alt="Diapositiva 1 de un carrusel ilustrado"><img src="img/carrusel-02.jpg" alt="Diapositiva 2 del carrusel"><img src="img/carrusel-05.jpg" alt="Diapositiva 5 del carrusel"></div><div class="pie">Carrusel real para un entrenador, generado con la app.</div></div>
-      <div>
-        <div class="tag"><i></i>Cliente piloto · 2026</div>
-        <h3>Carruseles Local</h3>
-        <dl class="ficha">
-          <dt>Problema</dt><dd>Un entrenador quería publicar carruseles con su método y su voz sin perder horas en diseño.</dd>
-          <dt>Qué construí</dt><dd>Una app que parte de su contenido que mejor funciona, redacta el guion y genera las ilustraciones con un estilo propio, con un chat para pedir retoques.</dd>
-          <dt>Decisión clave</dt><dd>La IA no cambia su método: el entrenador revisa siempre el texto antes de publicar.</dd>
-          <dt>Resultado</dt><dd>Carruseles completos exportados en 4:5 y listos para publicar.</dd>
-        </dl>
-      </div>
-    </article>
+    <div class="vis" style="margin:0 0 14px"><div class="tag"><i></i>Recepcionista de voz · cómo funciona por dentro</div><div class="tres"><figure><img src="img/voz-llamada.jpg" width="1400" height="510" alt="Grabación de una llamada de prueba de 3 minutos con la recepcionista Sofía en ElevenLabs" loading="lazy"><figcaption>1. La llamada: Sofía atiende y agenda la cita (prueba real de 3:21).</figcaption></figure><figure><img src="img/voz-hubspot.jpg" width="1400" height="669" alt="Herramienta de ElevenLabs que crea el contacto en HubSpot durante la llamada" loading="lazy"><figcaption>2. Durante la llamada, crea el contacto del paciente en HubSpot.</figcaption></figure><figure><img src="img/voz-make.jpg" width="1230" height="565" alt="Escenario de Make: nuevo contacto en HubSpot, email de confirmación y WhatsApp" loading="lazy"><figcaption>3. Make detecta el contacto nuevo y envía la confirmación por email y WhatsApp.</figcaption></figure></div></div>
 
-    <article class="caso" style="order:3">
-      <div class="vis"><div class="apila"><img src="img/vslpro.jpg" alt="Portada de la web de VSL Pro"><img src="img/vslpro-panel.jpg" alt="Panel de analítica de VSL Pro con visitas, formularios, conversión y tráfico por red social"></div><div class="pie">vsl-pro.com y el panel de analítica (cuenta de demostración).</div></div>
+    <article class="caso">
+      <div class="vis"><div class="apila"><img src="img/vslpro.jpg" width="941" height="467" loading="lazy" alt="Portada de la web de VSL Pro"><img src="img/vslpro-panel.jpg" width="1200" height="519" loading="lazy" alt="Panel de analítica de VSL Pro con visitas, formularios, conversión y tráfico por red social"></div><div class="pie">vsl-pro.com y el panel de analítica (cuenta de demostración).</div></div>
       <div>
         <div class="tag"><i></i>Agencia con dos socios · desde 2025</div>
         <h3>VSL Pro</h3>
@@ -271,8 +290,53 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
       </div>
     </article>
 
-    <article class="caso" style="order:8">
-      <div class="vis"><img src="img/prospeccion.jpg" alt="App de prospección con ofertas ordenadas por encaje"><div class="pie">Ofertas y empresas ordenadas por encaje, con el estado de cada contacto a la vista.</div></div>
+    <article class="caso inv">
+      <div class="vis"><div class="apila"><img src="img/agentes-panel.jpg" width="1400" height="488" loading="lazy" alt="Panel Mission Control con los cuatro agentes: investigación, emails, calificador y voz con CRM"><img src="img/auditoria-lead.jpg" width="1204" height="489" loading="lazy" alt="Auditoría automática de la web de un posible cliente: CMS, formulario, analítica, vídeo, CTAs, redes, diseño y puntuación"></div><div class="pie">Arriba, el panel desde el que controlo los cuatro agentes. Abajo, la auditoría que preparan de cada empresa antes de escribirle.</div></div>
+      <div>
+        <div class="tag"><i></i>Para VSL Pro · jun–jul 2026</div>
+        <h3>Agente de prospección y ventas multicanal</h3>
+        <dl class="ficha">
+          <dt>Problema</dt><dd>Encontrar clientes para la agencia a mano (buscar empresas, sacar emails, escribir, hacer seguimiento) no escalaba.</dd>
+          <dt>Qué construí</dt><dd>Un sistema en Python que saca empresas de Google Maps, encuentra y verifica emails, audita su web, escribe cada email con Claude, hace seguimientos, clasifica respuestas y las vuelca en HubSpot. Con panel propio, WhatsApp y llamadas con un agente de voz (Twilio + ElevenLabs).</dd>
+          <dt>Resultado</dt><dd>Más de 340 empresas contactadas en EE. UU. y España. El email en frío masivo respondió poco, así que lo reorienté a auditoría y demo personalizada por cliente.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <div class="proy" style="grid-template-columns:1fr">
+      <div class="pc" style="display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)"><div class="im" style="aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#2a1d4a,#08080A 70%);min-height:240px"><img src="img/robot-pesa.png" width="420" height="420" alt="El robotito de mi marca, que representa el asistente para entrenadores" style="width:70%;height:auto;object-fit:contain" loading="lazy"></div><div class="tx"><div class="tag"><i></i>Para entrenadores personales · 2026</div><h3>Coach OS: un asistente con IA para entrenadores</h3><p>Fui entrenador seis años, así que lo diseñé desde dentro. Es un Project en la nube que trabaja con la metodología, el tono y los servicios de cada entrenador, y con sus fuentes (Drive, Notion, métricas) e integraciones como Harbiz, Calendar o Gmail. Analiza a cada cliente, propone el cambio mínimo en su plan y genera rutinas, revisiones e informes.</p><p style="margin-top:10px"><b style="color:#D6D3DD">Reglas de diseño:</b> el entrenador decide siempre, nunca se mezclan datos de clientes, no se inventan datos y se distingue entre dato, cálculo y recomendación. Se instala con una llamada de descubrimiento y una prueba con clientes ficticios antes de usarlo de verdad.</p></div></div>
+    </div>
+
+    <article class="caso">
+      <div class="vis"><div class="dos"><img src="img/reel-1.jpg" width="540" height="960" loading="lazy" alt="Reel editado con subtítulos y carpeta gráfica"><img src="img/reel-2.jpg" width="540" height="960" loading="lazy" alt="Reel editado con panel de borrador generado"></div><div class="pie">Fotogramas de reels publicados, editados con el motor propio.</div></div>
+      <div>
+        <div class="tag"><i></i>Proyecto propio · en uso cada semana</div>
+        <h3>Estudio de Reels</h3>
+        <dl class="ficha">
+          <dt>Problema</dt><dd>Publicar 3 reels por semana me comía horas de cortes, subtítulos y ajustes de audio.</dd>
+          <dt>Qué construí</dt><dd>Una app de escritorio con un motor de edición propio: transcribe con Whisper, quita silencios, convierte HDR a SDR, subtitula con mi estilo y normaliza el audio con FFmpeg. También importa y clasifica los vídeos del móvil por temas y puntúa los ganchos.</dd>
+          <dt>Papel de la IA</dt><dd>Transcripción, clasificación de vídeos y evaluación de ganchos. Claude como compañero de desarrollo.</dd>
+          <dt>Resultado</dt><dd>De un vídeo en bruto sale un reel listo para revisar. En las primeras tandas clasificó y archivó 192 vídeos útiles.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="caso inv">
+      <div class="vis"><div class="tira"><img src="img/carrusel-01.jpg" width="640" height="800" loading="lazy" alt="Diapositiva 1 de un carrusel ilustrado"><img src="img/carrusel-02.jpg" width="640" height="800" loading="lazy" alt="Diapositiva 2 del carrusel"><img src="img/carrusel-05.jpg" width="640" height="800" loading="lazy" alt="Diapositiva 5 del carrusel"></div><div class="pie">Carrusel real para un entrenador, generado con la app.</div></div>
+      <div>
+        <div class="tag"><i></i>Cliente piloto · 2026</div>
+        <h3>Carruseles Local</h3>
+        <dl class="ficha">
+          <dt>Problema</dt><dd>Un entrenador quería publicar carruseles con su método y su voz sin perder horas en diseño.</dd>
+          <dt>Qué construí</dt><dd>Una app que parte de su contenido que mejor funciona, redacta el guion y genera las ilustraciones con un estilo propio, con un chat para pedir retoques.</dd>
+          <dt>Decisión clave</dt><dd>La IA no cambia su método: el entrenador revisa siempre el texto antes de publicar.</dd>
+          <dt>Resultado</dt><dd>Carruseles completos exportados en 4:5 y listos para publicar.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="caso">
+      <div class="vis"><img src="img/prospeccion.jpg" width="1360" height="820" loading="lazy" alt="App de prospección con ofertas ordenadas por encaje"><div class="pie">Ofertas y empresas ordenadas por encaje, con el estado de cada contacto a la vista.</div></div>
       <div>
         <div class="tag"><i></i>Proyecto propio · 2026</div>
         <h3>Sistema de prospección</h3>
@@ -285,31 +349,7 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
       </div>
     </article>
 
-    <article class="caso inv" style="order:4">
-      <div class="vis"><div class="apila"><img src="img/agentes-panel.jpg" alt="Panel Mission Control con los cuatro agentes: investigación, emails, calificador y voz con CRM"><img src="img/auditoria-lead.jpg" alt="Auditoría automática de la web de un posible cliente: CMS, formulario, analítica, vídeo, CTAs, redes, diseño y puntuación"></div><div class="pie">Arriba, el panel desde el que controlo los cuatro agentes. Abajo, la auditoría que preparan de cada empresa antes de escribirle.</div></div>
-      <div>
-        <div class="tag"><i></i>Para VSL Pro · jun–jul 2026</div>
-        <h3>Agente de prospección y ventas multicanal</h3>
-        <dl class="ficha">
-          <dt>Problema</dt><dd>Encontrar clientes para la agencia a mano (buscar empresas, sacar emails, escribir, hacer seguimiento) no escalaba.</dd>
-          <dt>Qué construí</dt><dd>Un sistema en Python que saca empresas de Google Maps, encuentra y verifica emails, audita su web, escribe cada email con Claude, hace seguimientos, clasifica respuestas y las vuelca en HubSpot. Con panel propio, WhatsApp y llamadas con un agente de voz (Twilio + ElevenLabs).</dd>
-          <dt>Resultado</dt><dd>Más de 340 empresas contactadas en EE. UU. y España. El email en frío masivo respondió poco, así que lo reorienté a auditoría y demo personalizada por cliente.</dd>
-        </dl>
-      </div>
-    </article>
-
-    <div class="proy" style="order:1">
-      <div class="pc"><div class="im"><img src="img/voz-nova.jpg" alt="Landing de Nova Clinic con el asistente de voz Sofía"></div><div class="tx"><div class="tag"><i></i>Demo · ElevenLabs + HubSpot</div><h3>Recepcionista de voz con IA</h3><p>«Sofía» atiende llamadas de una clínica dental en español e inglés, recoge los datos del paciente, agenda la cita y crea el contacto y la nota en HubSpot sola. Después, una automatización en Make envía la confirmación por email y WhatsApp. En la llamada de prueba, el contacto apareció en el CRM sin tocar nada.</p><a class="btn oro" href="https://elevenlabs.io/app/talk-to?agent_id=agent_1501kmvdyv59f3r8mfzds1jj4bs8" target="_blank" rel="noopener">Hablar con Sofía ↗</a></div></div>
-      <div class="pc"><div class="im"><img src="img/pdf-excel.jpg" alt="Demo que convierte el PDF de precios de una comercializadora en el anexo Excel"></div><div class="tx"><div class="tag"><i></i>Propuesta para una empresa de Bilbao · nov 2026</div><h3>De PDF a Excel en directo</h3><p>Para una empresa que pasaba a mano los precios de las comercializadoras: adjuntas el PDF y sale el anexo listo para revisar, con lo que ha cambiado marcado. Presentación con calculadora de ahorro incluida.</p></div></div>
-    </div>
-
-    <div class="vis" style="margin:0 0 14px;order:2"><div class="tag"><i></i>Recepcionista de voz · cómo funciona por dentro</div><div class="tres"><figure><img src="img/voz-llamada.jpg" alt="Grabación de una llamada de prueba de 3 minutos con la recepcionista Sofía en ElevenLabs" loading="lazy"><figcaption>1. La llamada: Sofía atiende y agenda la cita (prueba real de 3:21).</figcaption></figure><figure><img src="img/voz-hubspot.jpg" alt="Herramienta de ElevenLabs que crea el contacto en HubSpot durante la llamada" loading="lazy"><figcaption>2. Durante la llamada, crea el contacto del paciente en HubSpot.</figcaption></figure><figure><img src="img/voz-make.jpg" alt="Escenario de Make: nuevo contacto en HubSpot, email de confirmación y WhatsApp" loading="lazy"><figcaption>3. Make detecta el contacto nuevo y envía la confirmación por email y WhatsApp.</figcaption></figure></div></div>
-
-    <div class="proy" style="grid-template-columns:1fr;order:5">
-      <div class="pc" style="display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr)"><div class="im" style="aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line);display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#2a1d4a,#08080A 70%);min-height:240px"><img src="img/robot-pesa.png" alt="El robotito de mi marca, que representa el asistente para entrenadores" style="width:70%;height:auto;object-fit:contain" loading="lazy"></div><div class="tx"><div class="tag"><i></i>Para entrenadores personales · 2026</div><h3>Coach OS: un asistente con IA para entrenadores</h3><p>Fui entrenador seis años, así que lo diseñé desde dentro. Es un Project en la nube que trabaja con la metodología, el tono y los servicios de cada entrenador, y con sus fuentes (Drive, Notion, métricas) e integraciones como Harbiz, Calendar o Gmail. Analiza a cada cliente, propone el cambio mínimo en su plan y genera rutinas, revisiones e informes.</p><p style="margin-top:10px"><b style="color:#D6D3DD">Reglas de diseño:</b> el entrenador decide siempre, nunca se mezclan datos de clientes, no se inventan datos y se distingue entre dato, cálculo y recomendación. Se instala con una llamada de descubrimiento y una prueba con clientes ficticios antes de usarlo de verdad.</p></div></div>
-    </div>
-
-    <div class="mini" style="order:9">
+    <div class="mini">
       <div class="of"><h3>Memoria compartida entre agentes</h3><p>Un sistema en Obsidian y Notion para que Claude, Codex y otros agentes trabajen con el mismo contexto y las mismas reglas, sin repetir explicaciones.</p></div>
       <div class="of"><h3>Automatización de ventas</h3><p>Con socios de E-com Growth Partners: el proceso de ventas de un concesionario de EE. UU. y embudos para el sector inmobiliario en Bilbao.</p></div>
     </div>
@@ -319,60 +359,61 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
     <h2>Vídeo e imagen con IA para marcas</h2>
     <p class="sub">Campañas y piezas de producto hechas de principio a fin con IA: concepto, guion, storyboard, personajes, imagen, animación y montaje. Freepik, Kling, Veo, Gemini y ElevenLabs. Elige una marca.</p>
     <div class="marcas-tabs" role="tablist" aria-label="Marcas">
-      <button class="mt on" role="tab" aria-selected="true" data-m="bones" style="--c:#F0B33A"><i></i>Bones Coffee</button>
-      <button class="mt" role="tab" aria-selected="false" data-m="optimilk" style="--c:#7FC4F0"><i></i>Optimilk PRO</button>
-      <button class="mt" role="tab" aria-selected="false" data-m="livs" style="--c:#E7798F"><i></i>LIVS · Iron Plus</button>
-      <button class="mt" role="tab" aria-selected="false" data-m="avatar" style="--c:#2DBE85"><i></i>Avatares con IA</button>
+      <button class="mt on" role="tab" id="tab-bones" aria-controls="panel-bones" aria-selected="true" style="--c:#F0B33A"><i></i>Bones Coffee</button>
+      <button class="mt" role="tab" id="tab-optimilk" aria-controls="panel-optimilk" tabindex="-1" aria-selected="false" style="--c:#7FC4F0"><i></i>Optimilk PRO</button>
+      <button class="mt" role="tab" id="tab-livs" aria-controls="panel-livs" tabindex="-1" aria-selected="false" style="--c:#E7798F"><i></i>LIVS · Iron Plus</button>
+      <button class="mt" role="tab" id="tab-avatar" aria-controls="panel-avatar" tabindex="-1" aria-selected="false" style="--c:#2DBE85"><i></i>Avatares con IA</button>
     </div>
 
-    <div class="mb" data-marca="bones" style="--c:#F0B33A">
+    <div class="mb" role="tabpanel" id="panel-bones" aria-labelledby="tab-bones" tabindex="0" style="--c:#F0B33A">
       <div class="mh"><h3>Bones Coffee Company</h3><p class="sector">Marca de café · EE. UU.</p><span class="estado">Propuesta de campaña · feb–mar 2026</span><p>Para intentar trabajar con la marca preparé una propuesta completa dentro de su universo: calaveras, humor y su lema «Say goodbye to boring». Cuatro campañas completas, cada una con su vídeo final, su storyboard o personaje y el producto: un sabor de temporada, el vídeo del laboratorio, San Patricio y un sabor nuevo.</p></div>
       <div>
         <div class="rel"><h4>1 · Cherry Ice Cream · «Say goodbye to boring»</h4><p>Lanzamiento de un sabor de temporada. Serie ilustrada al estilo de un cómic de los años 50: un chico se queda dormido en una cafetería de playa hasta que el café de la marca le despierta de golpe («ZAP!»). El vídeo completo, su versión surf y el producto con su merchandising.</p>
-          <div class="tira2" tabindex="0" aria-label="Piezas del relato Say goodbye to boring"><figure class="full"><video src="img/pink-coffee.mp4" poster="img/pink-coffee.jpg" muted loop playsinline controls preload="none"></video><figcaption>Vídeo completo · 38 s</figcaption></figure><figure class="full"><video src="img/bones-surf.mp4" poster="img/bones-surf.jpg" muted loop playsinline controls preload="none"></video><figcaption>Versión surf · 27 s</figcaption></figure><figure><img src="img/bones-cherry-pack.jpg" alt="Bolsa de Cherry Ice Cream rodeada de helado y cerezas" loading="lazy"><figcaption>Producto</figcaption></figure><figure><img src="img/bones-feria.jpg" alt="Escena de feria con food truck de Bones Coffee" loading="lazy"><figcaption>Feria y food truck</figcaption></figure><figure><img src="img/bones-merch.jpg" alt="Merchandising de Cherry Ice Cream: taza, calcetines y tarro" loading="lazy"><figcaption>Merchandising</figcaption></figure><figure><img src="img/bones-merch2.jpg" alt="Vela, cereales, camiseta y kit de cold brew de Cherry Ice Cream" loading="lazy"><figcaption>Merchandising 2</figcaption></figure></div></div>
+          <div class="tira2" role="group" tabindex="0" aria-label="Piezas del relato Say goodbye to boring"><figure class="full"><video src="img/pink-coffee.mp4" poster="img/pink-coffee.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Vídeo completo · 38 s"></video><figcaption>Vídeo completo · 38 s</figcaption></figure><figure class="full"><video src="img/bones-surf.mp4" poster="img/bones-surf.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Versión surf · 27 s"></video><figcaption>Versión surf · 27 s</figcaption></figure><figure><img src="img/bones-cherry-pack.jpg" width="714" height="1280" alt="Bolsa de Cherry Ice Cream rodeada de helado y cerezas" loading="lazy"><figcaption>Producto</figcaption></figure><figure><img src="img/bones-feria.jpg" width="714" height="1280" alt="Escena de feria con food truck de Bones Coffee" loading="lazy"><figcaption>Feria y food truck</figcaption></figure><figure><img src="img/bones-merch.jpg" width="714" height="1280" alt="Merchandising de Cherry Ice Cream: taza, calcetines y tarro" loading="lazy"><figcaption>Merchandising</figcaption></figure><figure><img src="img/bones-merch2.jpg" width="714" height="1280" alt="Vela, cereales, camiseta y kit de cold brew de Cherry Ice Cream" loading="lazy"><figcaption>Merchandising 2</figcaption></figure></div></div>
         <div class="rel"><h4>2 · Bones Lab, el vídeo científico</h4><p>La mascota de la marca, una calavera con su uniforme, «analiza» el café en su laboratorio y descubre de dónde sale su energía. El vídeo completo, su versión horizontal, el storyboard de 18 escenas y el diseño del personaje.</p>
-          <div class="tira2" tabindex="0" aria-label="Piezas del relato Bones Lab"><figure class="full"><video src="img/bones-lab.mp4" poster="img/bones-lab-full.jpg" muted loop playsinline controls preload="none"></video><figcaption>Fragmento del vídeo</figcaption></figure><figure class="w full"><video src="img/bones-cientifico.mp4" poster="img/bones-cientifico.jpg" muted loop playsinline controls preload="none"></video><figcaption>Versión horizontal · 35 s</figcaption></figure><figure><img src="img/bones-lab-sb.jpg" alt="Storyboard del vídeo científico de Bones Coffee" loading="lazy"><figcaption>Storyboard</figcaption></figure><figure><img src="img/bones-mascota.jpg" alt="Mascota de Bones Coffee con cabeza de calavera y uniforme de la marca" loading="lazy"><figcaption>Personaje</figcaption></figure><figure><img src="img/bones-mascota-var.jpg" alt="Hoja de variaciones y ángulos de la mascota" loading="lazy"><figcaption>Variaciones</figcaption></figure></div></div>
+          <div class="tira2" role="group" tabindex="0" aria-label="Piezas del relato Bones Lab"><figure class="full"><video src="img/bones-lab.mp4" poster="img/bones-lab-full.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Fragmento del vídeo"></video><figcaption>Fragmento del vídeo</figcaption></figure><figure class="w full"><video src="img/bones-cientifico.mp4" poster="img/bones-cientifico.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Versión horizontal · 35 s"></video><figcaption>Versión horizontal · 35 s</figcaption></figure><figure><img src="img/bones-lab-sb.jpg" width="536" height="960" alt="Storyboard del vídeo científico de Bones Coffee" loading="lazy"><figcaption>Storyboard</figcaption></figure><figure><img src="img/bones-mascota.jpg" width="536" height="960" alt="Mascota de Bones Coffee con cabeza de calavera y uniforme de la marca" loading="lazy"><figcaption>Personaje</figcaption></figure><figure><img src="img/bones-mascota-var.jpg" width="536" height="960" alt="Hoja de variaciones y ángulos de la mascota" loading="lazy"><figcaption>Variaciones</figcaption></figure></div></div>
         <div class="rel"><h4>3 · San Patricio · Leprechaun's Latte</h4><p>Relato de temporada: la mascota persigue el tesoro del duende por la ciudad y el tesoro resulta ser el café de edición especial. El vídeo completo, su storyboard y el producto.</p>
-          <div class="tira2" tabindex="0" aria-label="Piezas del relato San Patricio"><figure class="full"><video src="img/bones-patricio.mp4" poster="img/bones-patricio.jpg" muted loop playsinline controls preload="none"></video><figcaption>Vídeo completo · 40 s</figcaption></figure><figure><img src="img/bones-sanpatricio.jpg" alt="Storyboard ilustrado del vídeo de San Patricio para Bones Coffee" loading="lazy"><figcaption>Storyboard</figcaption></figure><figure><img src="img/bones-patricio-pack.jpg" alt="Variaciones de la bolsa Leprechaun's Latte de San Patricio" loading="lazy"><figcaption>Packaging</figcaption></figure><figure><img src="img/bones-patricio-pack2.jpg" alt="Escenas de producto de la edición de San Patricio" loading="lazy"><figcaption>Producto en escena</figcaption></figure></div></div>
+          <div class="tira2" role="group" tabindex="0" aria-label="Piezas del relato San Patricio"><figure class="full"><video src="img/bones-patricio.mp4" poster="img/bones-patricio.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Vídeo completo · 40 s"></video><figcaption>Vídeo completo · 40 s</figcaption></figure><figure><img src="img/bones-sanpatricio.jpg" width="536" height="960" alt="Storyboard ilustrado del vídeo de San Patricio para Bones Coffee" loading="lazy"><figcaption>Storyboard</figcaption></figure><figure><img src="img/bones-patricio-pack.jpg" width="714" height="1280" alt="Variaciones de la bolsa Leprechaun's Latte de San Patricio" loading="lazy"><figcaption>Packaging</figcaption></figure><figure><img src="img/bones-patricio-pack2.jpg" width="714" height="1280" alt="Escenas de producto de la edición de San Patricio" loading="lazy"><figcaption>Producto en escena</figcaption></figure></div></div>
         <div class="rel"><h4>4 · Phantom Churro, un sabor nuevo</h4><p>Propuesta de un sabor de canela y chocolate negro, ambientado en una feria nocturna: imagen de lanzamiento, mockup de la bolsa, portada de revelado de producto para TikTok, ilustración de la etiqueta al estilo tatuaje y foto de producto.</p>
-          <div class="tira2" tabindex="0" aria-label="Phantom Churro"><figure><img src="img/bones-churro-hero.jpg" alt="Imagen de lanzamiento de Phantom Churro: la bolsa en una feria nocturna con churros" loading="lazy" style="aspect-ratio:16/9"><figcaption>Lanzamiento</figcaption></figure><figure><img src="img/bones-churro-bolsa.jpg" alt="Mockup de la bolsa de café Phantom Churro de Bones Coffee" loading="lazy"><figcaption>La bolsa</figcaption></figure><figure><img src="img/bones-churro-reveal.jpg" alt="Portada vertical de revelado del producto Phantom Churro" loading="lazy"><figcaption>Revelado para TikTok</figcaption></figure><figure><img src="img/bones-churro-ilustra.jpg" alt="Ilustración estilo tatuaje para la etiqueta Phantom Churro" loading="lazy"><figcaption>Ilustración de etiqueta</figcaption></figure><figure><img src="img/bones-churro-lifestyle.jpg" alt="Foto de producto de la bolsa Phantom Churro con churros y café" loading="lazy"><figcaption>Foto de producto</figcaption></figure></div></div>
+          <div class="tira2" role="group" tabindex="0" aria-label="Phantom Churro"><figure><img src="img/bones-churro-hero.jpg" width="1280" height="714" alt="Imagen de lanzamiento de Phantom Churro: la bolsa en una feria nocturna con churros" loading="lazy" style="aspect-ratio:16/9"><figcaption>Lanzamiento</figcaption></figure><figure><img src="img/bones-churro-bolsa.jpg" width="714" height="1280" alt="Mockup de la bolsa de café Phantom Churro de Bones Coffee" loading="lazy"><figcaption>La bolsa</figcaption></figure><figure><img src="img/bones-churro-reveal.jpg" width="714" height="1280" alt="Portada vertical de revelado del producto Phantom Churro" loading="lazy"><figcaption>Revelado para TikTok</figcaption></figure><figure><img src="img/bones-churro-ilustra.jpg" width="714" height="1280" alt="Ilustración estilo tatuaje para la etiqueta Phantom Churro" loading="lazy"><figcaption>Ilustración de etiqueta</figcaption></figure><figure><img src="img/bones-churro-lifestyle.jpg" width="714" height="1280" alt="Foto de producto de la bolsa Phantom Churro con churros y café" loading="lazy"><figcaption>Foto de producto</figcaption></figure></div></div>
       </div>
     </div>
 
-    <div class="mb" data-marca="optimilk" style="--c:#7FC4F0">
+    <div class="mb" role="tabpanel" id="panel-optimilk" aria-labelledby="tab-optimilk" tabindex="0" style="--c:#7FC4F0">
       <div class="mh"><h3>Optimilk PRO</h3><p class="sector">Batidos de proteína · España</p><span class="estado">Piezas de producto · mar 2026</span><p>Anuncios verticales para una gama de batidos hiperproteicos: producto en primer plano, un sabor por pieza y un anuncio con historia en el gimnasio, desde el storyboard hasta el montaje.</p></div>
       <div>
         <div class="rel"><h4>Producto y sabores</h4><p>Fotos de producto para cada sabor y piezas cortas con el bote girando, pensadas para anuncios.</p>
-          <div class="tira2" tabindex="0" aria-label="Producto de Optimilk PRO"><figure><video src="img/optimilk.mp4" poster="img/optimilk.jpg" muted loop playsinline preload="none"></video><figcaption>Fresa</figcaption></figure><figure><video src="img/optimilk-giro.mp4" poster="img/optimilk-giro.jpg" muted loop playsinline preload="none"></video><figcaption>Giro de producto</figcaption></figure><figure><video src="img/optimilk-giro2.mp4" poster="img/optimilk-giro2.jpg" muted loop playsinline preload="none"></video><figcaption>Cookies &amp; cream</figcaption></figure><figure><img src="img/optimilk-gama.jpg" alt="Gama completa de batidos Optimilk PRO con sus sabores" loading="lazy"><figcaption>Toda la gama</figcaption></figure><figure><img src="img/optimilk-sabores.jpg" alt="Parrilla de piezas por sabor con mensajes para redes" loading="lazy"><figcaption>Una pieza por sabor</figcaption></figure><figure><img src="img/optimilk-splash.jpg" alt="Batido de chocolate con salpicadura sobre fondo azul" loading="lazy"><figcaption>Chocolate · splash</figcaption></figure><figure><img src="img/optimilk-choco.jpg" alt="Imagen de producto del batido Optimilk PRO de chocolate" loading="lazy"><figcaption>Chocolate</figcaption></figure></div></div>
+          <div class="tira2" role="group" tabindex="0" aria-label="Producto de Optimilk PRO"><figure><video src="img/optimilk.mp4" poster="img/optimilk.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Fresa"></video><figcaption>Fresa</figcaption></figure><figure><video src="img/optimilk-giro.mp4" poster="img/optimilk-giro.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Giro de producto"></video><figcaption>Giro de producto</figcaption></figure><figure><video src="img/optimilk-giro2.mp4" poster="img/optimilk-giro2.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Cookies &amp; cream"></video><figcaption>Cookies &amp; cream</figcaption></figure><figure><img src="img/optimilk-gama.jpg" width="720" height="894" alt="Gama completa de batidos Optimilk PRO con sus sabores" loading="lazy"><figcaption>Toda la gama</figcaption></figure><figure><img src="img/optimilk-sabores.jpg" width="720" height="894" alt="Parrilla de piezas por sabor con mensajes para redes" loading="lazy"><figcaption>Una pieza por sabor</figcaption></figure><figure><img src="img/optimilk-splash.jpg" width="714" height="1280" alt="Batido de chocolate con salpicadura sobre fondo azul" loading="lazy"><figcaption>Chocolate · splash</figcaption></figure><figure><img src="img/optimilk-choco.jpg" width="536" height="960" alt="Imagen de producto del batido Optimilk PRO de chocolate" loading="lazy"><figcaption>Chocolate</figcaption></figure></div></div>
         <div class="rel"><h4>Anuncio en el gimnasio</h4><p>Un chico entrena, va a la máquina expendedora y saca su batido. Storyboard por escenas y clips finales.</p>
-          <div class="tira2" tabindex="0" aria-label="Anuncio de Optimilk PRO en el gimnasio"><figure><img src="img/optimilk-sb1.jpg" alt="Escena del storyboard: el chico frente a la máquina expendedora" loading="lazy"><figcaption>Escena 2</figcaption></figure><figure><img src="img/optimilk-sb2.jpg" alt="Escena del storyboard: elige el batido en la botonera" loading="lazy"><figcaption>Escena 3</figcaption></figure><figure><img src="img/optimilk-sb3.jpg" alt="Escena del storyboard: recoge el batido de la bandeja" loading="lazy"><figcaption>Escena 6</figcaption></figure><figure><video src="img/optimilk-maquina.mp4" poster="img/optimilk-maquina.jpg" muted loop playsinline preload="none"></video><figcaption>La máquina</figcaption></figure><figure><video src="img/optimilk-pesas.mp4" poster="img/optimilk-pesas.jpg" muted loop playsinline preload="none"></video><figcaption>Entrenando</figcaption></figure><figure><video src="img/optimilk-bebe.mp4" poster="img/optimilk-bebe.jpg" muted loop playsinline preload="none"></video><figcaption>El batido</figcaption></figure></div></div>
+          <div class="tira2" role="group" tabindex="0" aria-label="Anuncio de Optimilk PRO en el gimnasio"><figure><img src="img/optimilk-sb1.jpg" width="714" height="1280" alt="Escena del storyboard: el chico frente a la máquina expendedora" loading="lazy"><figcaption>Escena 2</figcaption></figure><figure><img src="img/optimilk-sb2.jpg" width="714" height="1280" alt="Escena del storyboard: elige el batido en la botonera" loading="lazy"><figcaption>Escena 3</figcaption></figure><figure><img src="img/optimilk-sb3.jpg" width="714" height="1280" alt="Escena del storyboard: recoge el batido de la bandeja" loading="lazy"><figcaption>Escena 6</figcaption></figure><figure><video src="img/optimilk-maquina.mp4" poster="img/optimilk-maquina.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="La máquina"></video><figcaption>La máquina</figcaption></figure><figure><video src="img/optimilk-pesas.mp4" poster="img/optimilk-pesas.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Entrenando"></video><figcaption>Entrenando</figcaption></figure><figure><video src="img/optimilk-bebe.mp4" poster="img/optimilk-bebe.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="El batido"></video><figcaption>El batido</figcaption></figure></div></div>
       </div>
     </div>
 
-    <div class="mb" data-marca="livs" style="--c:#E7798F">
+    <div class="mb" role="tabpanel" id="panel-livs" aria-labelledby="tab-livs" tabindex="0" style="--c:#E7798F">
       <div class="mh"><h3>LIVS · Iron Plus</h3><p class="sector">Suplementos en gominola</p><span class="estado">Pieza de producto · 2026</span><p>Imagen de producto para redes con los colores y el tono de la marca.</p></div>
-      <div class="rel"><div class="tira2" tabindex="0" aria-label="Pieza de LIVS"><figure><img src="img/livs-ironplus.jpg" alt="Imagen de producto de las gominolas Iron Plus de LIVS" loading="lazy"><figcaption>Iron Plus</figcaption></figure></div></div>
+      <div class="rel"><div class="tira2" role="group" tabindex="0" aria-label="Pieza de LIVS"><figure><img src="img/livs-ironplus.jpg" width="536" height="960" alt="Imagen de producto de las gominolas Iron Plus de LIVS" loading="lazy"><figcaption>Iron Plus</figcaption></figure></div></div>
     </div>
 
-    <div class="mb" data-marca="avatar" style="--c:#2DBE85">
+    <div class="mb" role="tabpanel" id="panel-avatar" aria-labelledby="tab-avatar" tabindex="0" style="--c:#2DBE85">
       <div class="mh"><h3>Avatares con IA</h3><p class="sector">Servicio de la agencia</p><span class="estado">2026</span><p>Avatares realistas que hablan con la voz de la persona, para que un negocio publique vídeos sin ponerse delante de la cámara: una clínica dental, una diseñadora de cocinas y un concesionario de Miami, además de mi propio avatar.</p></div>
       <div>
         <div class="rel"><h4>Clínica dental</h4><p>La doctora presenta la clínica y sus tratamientos en vídeos verticales grabados por su avatar.</p>
-          <div class="tira2" tabindex="0" aria-label="Avatar de clínica dental"><figure><video src="img/av-dentista.mp4" poster="img/av-dentista.jpg" muted loop playsinline preload="none"></video><figcaption>En consulta</figcaption></figure><figure><video src="img/av-dentista-anda.mp4" poster="img/av-dentista-anda.jpg" muted loop playsinline preload="none"></video><figcaption>Recorriendo la clínica</figcaption></figure></div></div>
+          <div class="tira2" role="group" tabindex="0" aria-label="Avatar de clínica dental"><figure><video src="img/av-dentista.mp4" poster="img/av-dentista.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="En consulta"></video><figcaption>En consulta</figcaption></figure><figure><video src="img/av-dentista-anda.mp4" poster="img/av-dentista-anda.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Recorriendo la clínica"></video><figcaption>Recorriendo la clínica</figcaption></figure></div></div>
         <div class="rel"><h4>Diseño de cocinas</h4><p>Para una empresa de cocinas de Orlando: la diseñadora presenta el servicio, cuenta casos de clientes y enseña materiales, con su voz clonada.</p>
-          <div class="tira2" tabindex="0" aria-label="Avatar de diseño de cocinas"><figure><video src="img/av-cocinas.mp4" poster="img/av-cocinas.jpg" muted loop playsinline preload="none"></video><figcaption>Caso de clienta</figcaption></figure><figure><video src="img/av-cocinas2.mp4" poster="img/av-cocinas2.jpg" muted loop playsinline preload="none"></video><figcaption>Consejo</figcaption></figure></div></div>
+          <div class="tira2" role="group" tabindex="0" aria-label="Avatar de diseño de cocinas"><figure><video src="img/av-cocinas.mp4" poster="img/av-cocinas.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Caso de clienta"></video><figcaption>Caso de clienta</figcaption></figure><figure><video src="img/av-cocinas2.mp4" poster="img/av-cocinas2.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Consejo"></video><figcaption>Consejo</figcaption></figure></div></div>
         <div class="rel"><h4>305 Motors · concesionario</h4><p>Anuncios del concesionario, vendedores y escenas generados con IA para campañas y redes.</p>
-          <div class="tira2" tabindex="0" aria-label="Avatares de 305 Motors"><figure><video src="img/av-305-anuncio.mp4" poster="img/av-305-anuncio.jpg" muted loop playsinline preload="none"></video><figcaption>Anuncio de un modelo</figcaption></figure><figure><video src="img/av-305-video.mp4" poster="img/av-305-video.jpg" muted loop playsinline preload="none"></video><figcaption>Vendedor</figcaption></figure><figure><img src="img/av-305-vendedora.jpg" alt="Vendedora de 305 Motors en el aparcamiento del concesionario" loading="lazy"><figcaption>Vendedora</figcaption></figure><figure><img src="img/av-305-exterior.jpg" alt="Entrega de un coche nuevo frente al concesionario 305 Motors" loading="lazy"><figcaption>Entrega</figcaption></figure><figure><img src="img/av-305-showroom.jpg" alt="Interior del showroom de 305 Motors" loading="lazy"><figcaption>Showroom</figcaption></figure></div></div>
+          <div class="tira2" role="group" tabindex="0" aria-label="Avatares de 305 Motors"><figure><video src="img/av-305-anuncio.mp4" poster="img/av-305-anuncio.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Anuncio de un modelo"></video><figcaption>Anuncio de un modelo</figcaption></figure><figure><video src="img/av-305-video.mp4" poster="img/av-305-video.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Vendedor"></video><figcaption>Vendedor</figcaption></figure><figure><img src="img/av-305-vendedora.jpg" width="714" height="1280" alt="Vendedora de 305 Motors en el aparcamiento del concesionario" loading="lazy"><figcaption>Vendedora</figcaption></figure><figure><img src="img/av-305-exterior.jpg" width="714" height="1280" alt="Entrega de un coche nuevo frente al concesionario 305 Motors" loading="lazy"><figcaption>Entrega</figcaption></figure><figure><img src="img/av-305-showroom.jpg" width="714" height="1280" alt="Interior del showroom de 305 Motors" loading="lazy"><figcaption>Showroom</figcaption></figure></div></div>
         <div class="rel"><h4>Mi avatar</h4><p>Mi propio avatar; en la esquina, el vídeo original.</p>
-          <div class="tira2" tabindex="0" aria-label="Mi avatar"><figure><video src="img/av-yeray.mp4" poster="img/av-yeray.jpg" muted loop playsinline preload="none"></video><figcaption>Mi avatar</figcaption></figure></div></div>
+          <div class="tira2" role="group" tabindex="0" aria-label="Mi avatar"><figure><video src="img/av-yeray.mp4" poster="img/av-yeray.jpg" muted loop playsinline controls loading="lazy" preload="none" aria-label="Mi avatar"></video><figcaption>Mi avatar</figcaption></figure></div></div>
       </div>
     </div>
   </section>
 
   <section class="band" id="herramientas">
+    <button class="ver-herr" type="button" aria-controls="lista-herr" aria-expanded="false" aria-label="Pausar y mostrar todas las herramientas"></button>
     <h2>Con qué trabajo</h2>
     <p class="sub">Elijo la herramienta según el problema, no al revés.</p>
-    <div class="marq"><div class="herr"><span>Claude y Claude Code</span><span>ChatGPT y Codex</span><span>Agentes y MCP</span><span>Python</span><span>Make y Zapier</span><span>Notion</span><span>Google Workspace</span><span>Obsidian</span><span>FFmpeg y Whisper</span><span>ElevenLabs (agentes de voz)</span><span>HubSpot</span><span>Twilio y WhatsApp</span><span>Gemini y Freepik/Kling</span><span>Flask y Next.js</span><span>Landings y embudos</span><span>Meta Ads</span><span>Automatización web</span></div></div>
+    <div class="marq" id="lista-herr"><div class="herr"><span>Claude y Claude Code</span><span>ChatGPT y Codex</span><span>Agentes y MCP</span><span>Python</span><span>Make y Zapier</span><span>Notion</span><span>Google Workspace</span><span>Obsidian</span><span>FFmpeg y Whisper</span><span>ElevenLabs (agentes de voz)</span><span>HubSpot</span><span>Twilio y WhatsApp</span><span>Gemini y Freepik/Kling</span><span>Flask y Next.js</span><span>Landings y embudos</span><span>Meta Ads</span><span>Automatización web</span></div></div>
   </section>
 
   <section class="band" id="trayectoria">
@@ -407,23 +448,129 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
   </section>
 </main>
 <footer class="wrap">Yeray Barandalla · Bilbao · Web construida con IA, como todo lo demás.</footer>
-<script>{const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;const vids=document.querySelectorAll('#video-ia video');if(!quieto&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()})},{threshold:.35});vids.forEach(v=>io.observe(v))}document.querySelectorAll('.tira2').forEach(t=>t.addEventListener('keydown',e=>{const d=t.clientWidth*.6;if(e.key==='ArrowRight'){e.preventDefault();t.scrollBy({left:d,behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();t.scrollBy({left:-d,behavior:'smooth'})}}))}</script>
-<script>{document.documentElement.classList.add('js');
-const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+<script>{
+document.documentElement.classList.add('js');
+const movimiento=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* Un salto largo animado descargaría las galerías que se atraviesan. */
+document.addEventListener('click',e=>{
+  const enlace=e.target.closest('a[href^="#"]');
+  if(!enlace || movimiento.matches)return;
+  const destino=document.getElementById(enlace.hash.slice(1));
+  if(destino && Math.abs(destino.getBoundingClientRect().top)<2*innerHeight){
+    document.documentElement.classList.add('salto-corto');
+    requestAnimationFrame(()=>document.documentElement.classList.remove('salto-corto'));
+  }
+});
+
+/* Pausar al salir de la vista, sin deshacer una pausa elegida por el usuario. */
+const videos=document.querySelectorAll('#video-ia video');
+const pausaManual=new WeakSet(), pausaAutomatica=new WeakSet();
+const inicios=new WeakMap();
+function pausar(video){
+  clearTimeout(inicios.get(video));
+  if(video.paused)return;
+  pausaAutomatica.add(video);
+  video.pause();
+}
+videos.forEach(video=>{
+  video.addEventListener('pause',()=>{
+    if(!pausaAutomatica.delete(video))pausaManual.add(video);
+  });
+  video.addEventListener('play',()=>pausaManual.delete(video));
+});
+if('IntersectionObserver' in window){
+  const visibles=new IntersectionObserver(entradas=>{
+    for(const entrada of entradas){
+      const video=entrada.target;
+      clearTimeout(inicios.get(video));
+      if(!entrada.isIntersecting || !video.closest('.mb.activa')){
+        pausar(video);
+      }else if(entrada.intersectionRatio>=.35 && video.paused){
+        // Evitar la descarga si el usuario solo pasa de largo.
+        inicios.set(video,setTimeout(()=>{
+          if(movimiento.matches || navigator.connection?.saveData || pausaManual.has(video))return;
+          video.play().catch(()=>{}); // Sigue disponible la reproducción manual.
+        },250));
+      }
+    }
+  },{threshold:[0,.35]});
+  videos.forEach(video=>visibles.observe(video));
+}
+movimiento.addEventListener('change',()=>{if(movimiento.matches)videos.forEach(pausar)});
+document.querySelectorAll('.tira2').forEach(tira=>tira.addEventListener('keydown',e=>{
+  if(e.target!==tira || !['ArrowRight','ArrowLeft'].includes(e.key))return;
+  e.preventDefault();
+  tira.scrollBy({left:tira.clientWidth*(e.key==='ArrowRight' ? .6 : -.6),behavior:movimiento.matches?'auto':'smooth'});
+}));
+
 /* mockups que siguen el ratón */
 const esc=document.getElementById('escena');
-if(esc&&!quieto&&matchMedia('(pointer:fine)').matches){addEventListener('pointermove',e=>{const r=esc.getBoundingClientRect();const x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;esc.style.setProperty('--ry',(x*16).toFixed(2));esc.style.setProperty('--rx',(-y*10).toFixed(2))},{passive:true})}
-/* marcas por pestañas */
+if(esc&&matchMedia('(pointer:fine)').matches){
+  esc.addEventListener('pointermove',e=>{
+    if(movimiento.matches)return;
+    const r=esc.getBoundingClientRect();
+    esc.style.setProperty('--ry',((e.clientX-r.left-r.width/2)*16/innerWidth).toFixed(2));
+    esc.style.setProperty('--rx',((e.clientY-r.top-r.height/2)*-10/innerHeight).toFixed(2));
+  });
+  esc.addEventListener('pointerleave',()=>{
+    esc.style.removeProperty('--ry');
+    esc.style.removeProperty('--rx');
+  });
+}
+
+/* Pestañas de marcas. Sin JS, todas las galerías quedan visibles. */
 const sec=document.getElementById('video-ia');
-if(sec){sec.classList.add('marcas-js');const tabs=[...sec.querySelectorAll('.mt')],blks=[...sec.querySelectorAll('.mb')];
-const ver=m=>{tabs.forEach(t=>{const on=t.dataset.m===m;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});blks.forEach(b=>{const on=b.dataset.marca===m;b.classList.toggle('activa',on);b.querySelectorAll('video').forEach(v=>{if(!on)v.pause()})});const act=blks.find(b=>b.dataset.marca===m);if(act&&!quieto)act.querySelectorAll('video').forEach(v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})})};
-tabs.forEach(t=>t.addEventListener('click',()=>ver(t.dataset.m)));ver('bones')}
-/* herramientas en bucle */
-document.querySelectorAll('.marq .herr').forEach(h=>{h.innerHTML+=h.innerHTML.replace(/<span>/g,'<span aria-hidden="true">')});
+const tabs=[...sec.querySelectorAll('[role="tab"]')];
+function ver(tab){
+  tabs.forEach(t=>{
+    const activa=t===tab;
+    t.classList.toggle('on',activa);
+    t.setAttribute('aria-selected',String(activa));
+    t.tabIndex=activa?0:-1;
+    const panel=document.getElementById(t.getAttribute('aria-controls'));
+    panel.classList.toggle('activa',activa);
+    if(!activa)panel.querySelectorAll('video').forEach(pausar);
+  });
+}
+tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',()=>ver(tab));
+  tab.addEventListener('keydown',e=>{
+    let destino;
+    switch(e.key){
+      case 'ArrowRight': destino=(i+1)%tabs.length; break;
+      case 'ArrowLeft': destino=(i+tabs.length-1)%tabs.length; break;
+      case 'Home': destino=0; break;
+      case 'End': destino=tabs.length-1; break;
+      default: return;
+    }
+    e.preventDefault();
+    ver(tabs[destino]);
+    tabs[destino].focus();
+  });
+});
+sec.classList.add('marcas-js');
+ver(tabs[0]);
+
+/* La lista estática muestra todas las herramientas una sola vez. */
+const lista=document.getElementById('lista-herr');
+const herramientas=lista.querySelector('.herr');
+const boton=document.querySelector('.ver-herr');
+[...herramientas.children].forEach(original=>{
+  const copia=original.cloneNode(true);
+  copia.setAttribute('aria-hidden','true');
+  herramientas.append(copia);
+});
+lista.classList.add('en-bucle');
+boton.addEventListener('click',()=>{
+  const animada=lista.classList.toggle('en-bucle');
+  boton.setAttribute('aria-expanded',String(!animada));
+  boton.setAttribute('aria-label',animada?'Pausar y mostrar todas las herramientas':'Reanudar el movimiento de las herramientas');
+});
 /* aparecer al hacer scroll y contadores */
 const els=document.querySelectorAll('section.band h2, section.band .sub, .of, .caso, .pc, .mini .of, .linea li, .contacto, .marcas-tabs');
 els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=((i%4)*70)+'ms'});
-const cuenta=el=>{const n=+el.dataset.n;if(quieto){el.textContent=n;return}const t0=performance.now();const paso=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)};
+const cuenta=el=>{const n=+el.dataset.n;if(movimiento.matches){el.textContent=n;return}const t0=performance.now();const paso=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-on');io.unobserve(e.target)}}),{threshold:.12});els.forEach(el=>io.observe(el));
 const ic=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cuenta(e.target);ic.unobserve(e.target)}}),{threshold:.6});document.querySelectorAll('[data-n]').forEach(el=>ic.observe(el))}else els.forEach(el=>el.classList.add('rv-on'))}</script>
 </body>
