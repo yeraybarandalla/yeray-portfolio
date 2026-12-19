@@ -21,6 +21,8 @@ Con la aprobación de Yeray, actualicé `index.html`. Conservé el diseño, los 
 - Verifiqué el menú en 13 anchos entre 320 y 1440 px, el recorrido con teclado, las pausas, la reproducción de los 18 vídeos y el acceso a las galerías sin JavaScript. No activé la llamada de Sofía.
 - axe-core no detectó infracciones automáticas en las cuatro pestañas a 320 y 1440 px. Quedan para revisión manual los contrastes sobre imágenes y las alternativas a los vídeos sin audio. Falta contrastar los resultados en dispositivos físicos y con lector de pantalla.
 
+**Verificación en GitHub Pages.** Tras publicar `3568a13`, repetí la simulación móvil de la auditoría en la URL pública. La mediana del LCP bajó de 6,76 a 1,41 s en tres cargas por versión. En las tres nuevas cargas solo se solicitaron las cuatro imágenes de portada. El salto directo a Contacto tampoco inició descargas de vídeo. Son pruebas de laboratorio en Chrome.
+
 Siguen pendientes los permisos, la limitación de la demo de voz y las propuestas de contenido y SEO de la auditoría.
 
 ---
