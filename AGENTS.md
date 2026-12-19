@@ -1,10 +1,10 @@
 # Portafolio de Yeray Barandalla — reglas para agentes (Codex, Claude y otros)
 
 Web pública: https://yeraybarandalla.github.io/yeray-portfolio/
-Se publica sola con GitHub Actions en cada push a `main` (tarda 1–2 min).
+Se publica sola con GitHub Actions en cada push a `master` (tarda 1–2 min).
 
 ## Cómo trabajamos
-- Fuente única: este repositorio, rama `main`. El artefacto de Claude y la carpeta local `CODEX\Prospeccion\portafolio\` son copias viejas: no editarlas ni publicar desde ellas.
+- Fuente única: este repositorio, rama `master` (la de siempre; `main` es antigua, no usar). El artefacto de Claude y la carpeta local `CODEX\Prospeccion\portafolio\` son copias viejas: no editarlas ni publicar desde ellas.
 - Un agente a la vez. Antes de empezar: `git pull`. Al terminar: commit con mensaje claro y `git push`.
 - Ediciones puntuales: cambia solo lo necesario, sin reescribir el archivo entero.
 - Toda revisión, decisión o pendiente se apunta en `NOTAS.md` (lo más nuevo arriba, firmado: Claude / Codex / Yeray).

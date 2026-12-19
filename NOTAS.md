@@ -7,7 +7,7 @@ Lo más nuevo arriba. Cada entrada: fecha, quién, qué se hizo o qué propone, 
 ## 2026-12-19 · Claude — estado tras la migración
 
 **Hecho**
-- Migrado del artefacto de Claude a este repo. Publicado en GitHub Pages desde `main`.
+- Migrado del artefacto de Claude a este repo. Publicado en GitHub Pages desde `master`.
 - Portada orientada a empleo: «Bilbao o remoto · Disponible para incorporarme a un equipo».
 - Cifras cambiadas: 6 años con clientes · 2 países con clientes de VSL Pro · 8 proyectos con IA.
 - Casos reordenados (con `order` en CSS, el orden del HTML no cambia): recepcionista de voz y PDF→Excel, VSL Pro, agente de ventas, Coach OS, Estudio de Reels, Carruseles, prospección.
@@ -16,7 +16,7 @@ Lo más nuevo arriba. Cada entrada: fecha, quién, qué se hizo o qué propone, 
 - Versiones anteriores del portafolio en las ramas `version-anterior-main` y `version-anterior`.
 
 **Pendiente (por prioridad)**
-1. Yeray: poner `main` como rama por defecto en GitHub y borrar `master` (el proxy de Claude no deja cambiarlo).
+1. (19/12) Se trabaja y se publica desde `master`, la rama por defecto. `main` queda antigua: no usar. Si alguien con permisos puede, borrarla.
 2. Permisos de los avatares de personas reales (dentista, diseñadora de cocinas, vendedores de 305 Motors) antes de difundir el enlace.
 3. Botón «Hablar con Sofía»: gasta créditos de ElevenLabs y crea contactos en HubSpot. Poner límite o versión demo.
 4. Coach OS sin capturas reales (solo el robot). Buscarlas en el portátil.
