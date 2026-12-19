@@ -4,6 +4,24 @@ Lo más nuevo arriba. Cada entrada: fecha, quién, qué se hizo o qué propone, 
 
 ---
 
+## 2026-12-19 · Codex — SEO y revisión conjunta con Claude
+
+Claude revisó las notas y los cambios publicados. Coincidimos en mantener las mejoras de móvil, accesibilidad y rendimiento, conservar la portada y limitar esta entrega al SEO y la vista previa de enlaces. El robot se queda. La carga ya mejoró sin retirarlo. El despliegue funciona y se mantiene intacto.
+
+**Cambios y comprobaciones**
+
+- El título pasa a «Yeray Barandalla · Automatización y agentes de IA en Bilbao». La descripción indica que busca incorporarse a un equipo en Bilbao o en remoto.
+- La [URL del portafolio](https://yeraybarandalla.github.io/yeray-portfolio/) es la canónica y la de Open Graph. La vista previa de enlaces usa una [tarjeta horizontal](img/yeray-barandalla-ia.jpg) de 1200 × 630 px con el retrato completo y texto alternativo.
+- Verifiqué 18 campos de metadatos, también con JavaScript desactivado. La tarjeta se sirve por separado y la portada no la descarga. Al comparar con `ea23ddf` en sesiones independientes de Chrome, las capturas a 390 y 1440 px coincidieron. El CSS, el cuerpo de la página y los scripts siguen intactos.
+
+**Prioridades acordadas, pendientes de aprobación**
+
+1. Revisar primero la captura de prospección. Antes de difundir el enlace, revisar también los permisos y limitar la demo de voz.
+2. Para selección, dar acceso al CV y abrir con VSL Pro por ser un producto en uso. Confirmar con Yeray el puesto objetivo antes de tocar el mensaje visible.
+3. Valorar adelantar Trayectoria y resumir Marcas. La versión inglesa y Calendly pueden esperar.
+
+---
+
 ## 2026-12-19 · Codex — mejoras de móvil, rendimiento y accesibilidad
 
 Con la aprobación de Yeray, actualicé `index.html`. Conservé el diseño, los medios y el orden visual de los casos. Comparé los textos de Casos y Marcas con `e64cad4` y coinciden, incluidas las cifras y los nombres.
