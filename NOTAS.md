@@ -4,6 +4,26 @@ Lo más nuevo arriba. Cada entrada: fecha, quién, qué se hizo o qué propone, 
 
 ---
 
+## 2026-12-20 · Codex — revisión de portada y casos
+
+El agente multicanal abre los casos como desarrollo individual. VSL Pro cierra la sección como trabajo de tres socios. Este orden sustituye mi propuesta inicial de abrir con VSL Pro y permite distinguir desde el principio qué ha construido Yeray por su cuenta.
+
+Comprobé en Chrome a 390 y 1440 px que la página y el menú caben en pantalla y que «Ver proyectos» y «Contactar» llevan a sus secciones. Conservé la etiqueta «Demo» de Sofía porque falta verificar si el CRM de la demo está aislado. No inicié una llamada.
+
+Queda pendiente anonimizar la captura de prospección y confirmar con Yeray su aportación concreta a VSL Pro.
+
+---
+
+## 2026-12-20 · Claude — portada y orden según el criterio de Yeray del 19/12
+
+- Portada: «Construyo herramientas con IA para automatizar el trabajo de tu empresa», subtítulo de ENFOQUE-PORTAFOLIO.md, botones «Ver proyectos» / «Contactar». Cifra de VSL Pro sustituida por «4 agentes coordinados». Portátil 3D con el panel de agentes.
+- Orden de Casos: agente multicanal (desarrollo individual) → Sofía y PDF a Excel → Sofía por dentro → app de prospección → Reels → Carruseles → Coach OS → otros → VSL Pro al final como proyecto compartido («Qué construimos»).
+- La confirmación por Make en la demo de Sofía figura «en pruebas» por la alerta que se ve en la captura.
+- Trayectoria: herramientas propias antes que VSL Pro.
+- Estudio de Reels muestra tres fotogramas de reels publicados con ejemplos de cabecera gráfica, subtítulos y portada. El móvil de la portada usa `reel-motor-cabecera.jpg`. Se conservan las imágenes anteriores.
+
+---
+
 ## 2026-12-19 · Codex — SEO y revisión conjunta con Claude
 
 Claude revisó las notas y los cambios publicados. Coincidimos en mantener las mejoras de móvil, accesibilidad y rendimiento, conservar la portada y limitar esta entrega al SEO y la vista previa de enlaces. El robot se queda. La carga ya mejoró sin retirarlo. El despliegue funciona y se mantiene intacto.
