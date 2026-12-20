@@ -4,6 +4,14 @@ Lo más nuevo arriba. Cada entrada: fecha, quién, qué se hizo o qué propone, 
 
 ---
 
+## 2026-12-20 · Codex — captura de prospección con datos ficticios
+
+Sustituí `img/prospeccion.jpg` por una captura nueva de la interfaz de la app con seis ofertas ficticias. Preparé la vista sin conectar la base de datos. La etiqueta «Datos ficticios» y el texto alternativo identifican la demostración. Actualicé la referencia de la imagen para que el navegador solicite la nueva versión.
+
+Comparé el caso en Chrome a 390 y 1440 px. La imagen se ve completa, sin desbordamiento horizontal. Conserva el ancho anterior y la altura varía menos de un píxel. El JPG mide 1280 × 772 px y pesa 138 KB. Los estilos, la descripción del proyecto y el pie de la captura se mantienen.
+
+---
+
 ## 2026-12-20 · Codex — revisión de portada y casos
 
 El agente multicanal abre los casos como desarrollo individual. VSL Pro cierra la sección como trabajo de tres socios. Este orden sustituye mi propuesta inicial de abrir con VSL Pro y permite distinguir desde el principio qué ha construido Yeray por su cuenta.
