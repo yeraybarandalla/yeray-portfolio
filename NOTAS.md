@@ -4,6 +4,16 @@ Lo más nuevo arriba. Cada entrada: fecha, quién, qué se hizo o qué propone, 
 
 ---
 
+## 2026-12-21 · Codex — revisión de portada acordada con Claude, pendiente de publicación
+
+En la versión publicada `1f95460`, el robot se mueve una sola vez durante cinco segundos desde la carga. En Chrome a 390 × 844 px queda casi entero fuera de la primera pantalla. Al bajar después de leer el texto, ya está quieto. El móvil de la portada repite el primer fotograma de Estudio de Reels.
+
+Claude y Codex proponemos dos oscilaciones suaves en 4,7 segundos cuando se vea al menos la mitad del robot. Se repetirían al salir por completo y volver a entrar, respetando la preferencia de movimiento reducido. Para el móvil elegimos la portada del reloj de arena con el titular completo. Se mantienen el retrato, el portátil y los textos de los casos.
+
+Probé la propuesta local a 320, 390 y 1440 px. Ajusté la etiqueta de los agentes para evitar que el robot la tape. Comprobé la entrada tras más de cinco segundos, el desplazamiento corto sin reinicio, la vuelta a la portada y el movimiento reducido. La vista previa permite ampliar el reel. Queda pendiente que Yeray valore el resultado antes de publicarlo.
+
+---
+
 ## 2026-12-20 · Codex — captura de prospección con datos ficticios
 
 Sustituí `img/prospeccion.jpg` por una captura nueva de la interfaz de la app con seis ofertas ficticias. Preparé la vista sin conectar la base de datos. La etiqueta «Datos ficticios» y el texto alternativo identifican la demostración. Actualicé la referencia de la imagen para que el navegador solicite la nueva versión.

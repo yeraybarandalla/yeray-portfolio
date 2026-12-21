@@ -213,6 +213,21 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
   .en-bucle:hover .herr{animation-play-state:paused}
   @keyframes desliza{to{transform:translateX(calc(-50% - 4px))}}
 }
+/* La portada del reel debe caber entera en la pantalla del móvil. */
+.h-vis .movil{width:35%;bottom:7%}
+.h-vis .movil .pant{aspect-ratio:auto}
+.h-vis .movil .pant img{height:auto;object-fit:contain;object-position:center top}
+@media(max-width:820px){
+  .h-vis .movil{width:37%;left:-3%}
+  .h-vis .movil .pant{border-width:5px;border-radius:20px}
+}
+@media(max-width:420px){.h-vis .c1{left:10%}}
+@media(max-width:379px){
+  .h-vis .c1{left:6%;font-size:10px;padding-inline:7px}
+}
+.h-vis .c2{pointer-events:none}
+.h-vis .movil.ampliar{display:block;border-radius:22px}
+.h-vis .movil.ampliar:focus-visible{outline-offset:3px}
 /* robotito */
 .robo{display:block;height:auto;pointer-events:none;filter:drop-shadow(0 18px 30px #000c) drop-shadow(0 0 22px #7c4dff33)}
 .h-vis .robo{position:absolute;width:30%;right:-4%;top:-6%;z-index:4;transform:translateZ(140px) rotate(6deg)}
@@ -226,7 +241,7 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
 .tray .robo{width:clamp(130px,15vw,190px);margin:22px 0 0}
 .contacto{position:relative;overflow:visible}
 .contacto .robo{position:absolute;width:clamp(120px,14vw,190px);right:clamp(10px,3vw,40px);top:-70px}
-@media(prefers-reduced-motion:no-preference){.robo{animation:robo 5s ease-in-out}.h-vis .robo{animation:robo2 5s ease-in-out}@keyframes robo{50%{translate:0 -9px}}@keyframes robo2{50%{translate:0 -12px;rotate:-3deg}}}
+@media(prefers-reduced-motion:no-preference){.robo{animation:robo 5s ease-in-out}.h-vis .robo{animation:none}.h-vis .robo.saluda{animation:robo2 2.35s ease-in-out 2}@keyframes robo{50%{translate:0 -9px}}@keyframes robo2{50%{translate:0 -12px;rotate:-3deg}}}
 @media(max-width:820px){.contacto .robo{position:static;margin:-10px 0 0}.cab-robo .robo{width:100px}}
 /* aparecer al hacer scroll */
 @media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv.rv-on{opacity:1;transform:none}.js .rv:focus-within{opacity:1;transform:none;transition:none}}
@@ -257,7 +272,7 @@ footer{color:var(--dim);font-size:13px;padding:28px 0 40px}
     <div class="h-vis" id="escena" role="group" aria-label="Foto de Yeray y capturas de sus proyectos">
       <figure class="foto"><img src="img/yeray-bn.jpg" width="900" height="999" alt="Yeray Barandalla, retrato en blanco y negro con jersey de cuello alto"></figure>
       <div class="disp portatil" aria-hidden="true"><div class="pant"><img src="img/agentes-panel.jpg" width="1400" height="488" alt=""></div><div class="base"></div></div>
-      <div class="disp movil" aria-hidden="true"><div class="pant"><img src="img/reel-motor-cabecera.jpg" width="720" height="1280" alt=""></div></div>
+      <a class="disp movil ampliar" href="img/reel-portada-hero.jpg" aria-label="Ampliar portada del reel sobre ahorro de tiempo con IA"><div class="pant"><img src="img/reel-portada-hero.jpg" width="720" height="1280" alt="Lo que antes nos llevaba horas, ahora son minutos"></div></a>
       <img class="robo" src="img/robot-asistente.png" width="420" height="320" alt="" aria-hidden="true">
       <span class="chip c1"><b>Agentes</b> que prospectan solos</span>
       <span class="chip c2"><b>Reels</b> editados solos</span>
@@ -514,6 +529,25 @@ document.querySelectorAll('.tira2').forEach(tira=>tira.addEventListener('keydown
   e.preventDefault();
   tira.scrollBy({left:tira.clientWidth*(e.key==='ArrowRight' ? .6 : -.6),behavior:movimiento.matches?'auto':'smooth'});
 }));
+
+/* Dos oscilaciones al entrar. Solo se rearma cuando sale por completo. */
+const robot=document.querySelector('#escena .robo');
+if(robot && 'IntersectionObserver' in window){
+  let listo=true;
+  const observarRobot=new IntersectionObserver(entradas=>{
+    for(const entrada of entradas){
+      if(!entrada.isIntersecting){
+        listo=true;
+        robot.classList.remove('saluda');
+      }else if(listo && entrada.intersectionRatio>=.5){
+        listo=false;
+        if(!movimiento.matches)robot.classList.add('saluda');
+      }
+    }
+  },{threshold:[0,.5]});
+  observarRobot.observe(robot);
+  movimiento.addEventListener('change',()=>robot.classList.remove('saluda'));
+}
 
 /* mockups que siguen el ratón */
 const esc=document.getElementById('escena');
