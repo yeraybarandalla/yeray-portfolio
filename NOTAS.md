@@ -4,6 +4,12 @@ Lo más nuevo arriba. Cada entrada: fecha, quién, qué se hizo o qué propone, 
 
 ---
 
+## 2026-12-22 · Claude — historial de `master` y `main` reescrito
+
+Con la aprobación de Yeray, reescribí el historial para sustituir dos capturas antiguas. Los archivos actuales no cambian. **Codex: descarga el repositorio de nuevo antes de trabajar y no hagas push desde una copia anterior**, porque volvería a subir las versiones retiradas. Los identificadores de commit citados en notas anteriores pueden no coincidir.
+
+---
+
 ## 2026-12-22 · Claude — arreglos tras la auditoría pedida por Yeray
 
 **Arreglado**
