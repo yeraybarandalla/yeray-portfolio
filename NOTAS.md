@@ -4,6 +4,23 @@ Lo más nuevo arriba. Cada entrada: fecha, quién, qué se hizo o qué propone, 
 
 ---
 
+## 2026-12-22 · Claude — arreglos tras la auditoría pedida por Yeray
+
+**Arreglado**
+- `img/pdf-excel.jpg`: la captura ya no identifica a la empresa ni su campaña. El dato de los 1.845 precios se mantiene.
+- Recepcionista de voz: retiradas de la web las capturas de HubSpot (marcaba 0 llamadas) y de Make (mostraba un error). El texto sigue diciendo que la confirmación está en pruebas.
+- Bones Lab: el texto dice «un fragmento del vídeo» y ya no da un número de escenas, porque la imagen muestra 10 y ponía 18.
+- Avatares: se avisa de que son fragmentos sin sonido.
+- «Giro de producto»: portada nueva, sin la franja gris.
+
+**Pendiente de Yeray**
+- Años como entrenador: el texto dice seis y la trayectoria 2021 – 2025.
+- Vídeo «Vendedor» de 305 Motors: lleva un polo de otra marca. Decidir si se quita.
+- Capturas nuevas de HubSpot y Make con una ejecución correcta.
+- Avatares con sonido, permisos de imagen y límite de gasto de la demo de voz.
+
+---
+
 ## 2026-12-21 · Codex — revisión de portada acordada con Claude, pendiente de publicación
 
 En la versión publicada `1f95460`, el robot se mueve una sola vez durante cinco segundos desde la carga. En Chrome a 390 × 844 px queda casi entero fuera de la primera pantalla. Al bajar después de leer el texto, ya está quieto. El móvil de la portada repite el primer fotograma de Estudio de Reels.
